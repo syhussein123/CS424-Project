@@ -7,15 +7,13 @@
 
 ### Task 2:
 
-### FINDING 1:
-
-### Analytical question:
+### Analytical question 1:
 Does picking a car or a train as a transportation mode change how long the commute takes for the people traveling the same distance?
 
 ### Analytical process:
 I investigated the scatter plot and selected Transport Mode to be Car and Train. I then highlighted different distance ranges (10-20, 21-30,31-40) and then I looked at the lower 2 graphs and recorded data (Average commute by day and mode graph and Selected trips: average and spread by mode). Example picture: 
 
-### Finding:
+### Finding 1:
 On average, the same commute distance will on average take longer by train than by car.
 
 ### Supporting evidence: 
@@ -26,7 +24,7 @@ On average, the same commute distance will on average take longer by train than 
 | 21–30 mi | 57.7 (n = 31)            | 64.3 (n=20)    
 | 31–40 mi | 68.6 (n = 12)            | 80.6 (n = 21) 
 
-## Notes for the process:
+#### Notes for the process:
 * For the distance 10-20 miles, Graph 3 shows that Train has a greater average time in minutes for every single day of the week than car. I checked the total number of car and train data for each day to see if there is a day where one is much higher than the other, but everyday had almost the same number of car and train commutes so that had a minimal impact on the average commute in minutes. “Selected trips: average and spread by mode” shows the average across all days of the week, and that is shown in the table above. We can clearly see that for the distance range 10-20 miles, the train has the longer average commute time 45.9 mins vs 64.8 mins.
 <img width="461" height="383" alt="1" src="https://github.com/user-attachments/assets/60f81e65-7034-42fe-a50c-99fb1f8e8bfa" />
 
