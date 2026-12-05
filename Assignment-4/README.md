@@ -10,6 +10,8 @@
 ### Analytical question 1:
 Does picking a car or a train as a transportation mode change how long the commute takes for the people traveling the same distance?
 
+This relates to our first domain question: What is the biggest indicator that there will be a longer commute time in someone’s day?
+
 ### Analytical process:
 I investigated the scatter plot and selected Transport Mode to be Car and Train. I then highlighted different distance ranges (10-20, 21-30,31-40) and then I looked at the lower 2 graphs and recorded data (Average commute by day and mode graph and Selected trips: average and spread by mode). Example picture: 
 
@@ -41,6 +43,15 @@ On average, the same commute distance will on average take longer by train than 
 
 ### Interpretation and limitations:
 All checks for different distance ranges show us the same pattern, which made us conclude that the distance alone is not the strongest predictor of length of commute but the mode of transportation as well. Specifically, people that use trains on average have a greater commute time. Some limitations where uncertainty might arise is the fact that respondents most likely estimated their commute time and rounded it up or down, this wouldn’t change our results by too much but one way to address is would be to make it clear on the form that it’s important to have the exact time of commute and not the estimate.
+
+
+### One Question our data could not adequately resolve:
+Does weather affect transportation modes for people who walk or bike to UIC?
+
+This was one of our original domain questions, however, after looking at the respondents' data, we concluded that we can’t resolve this. The bike has only a few data points, and a new form that we created throughout the project is collecting one day per submission, which made it impossible for us to track whether the same person is going to change their transportation mode depending on the weather.
+
+
+
 
 
 
