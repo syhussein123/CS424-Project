@@ -25,7 +25,7 @@ OFFSET = 0.05               # degrees (~1.4 mi) of random spread so trips from o
 CLUSTER_COLORS = ["#1b9e77", "#d95f02", "#7570b3", "#e7298a",
                   "#66a61e", "#e6ab02", "#a6761d", "#666666"]   # Dark2, one per cluster id 0-7
 TRIP_MAP_W, TRIP_MAP_H = 640, 560   # bigger trip-level map so individual dots are easier to hover
-TRIP_MAP_SCALE = 4000              # keeps about the same area in view as MAP_SCALE at the larger size
+TRIP_MAP_SCALE = 40000              # keeps about the same area in view as MAP_SCALE at the larger size
 
 #load data
 if not CSV_PATH.exists():
@@ -308,15 +308,28 @@ HTML = f"""<!DOCTYPE html>
   .filters label {{ font-weight:600; color:#374151; font-size:14px; display:flex; align-items:center; gap:8px; }}
   .filters select {{ padding:6px 12px; border:1px solid #cbd5e1; border-radius:6px;
                      background:#fff; font-size:14px; }}
+  .tabs {{ display:flex; gap:8px; margin-bottom:14px; }}
+  .tabs a {{ padding:6px 14px; border-radius:999px; font-size:13px; text-decoration:none;
+             color:#374151; background:#e5e7eb; }}
+  .tabs a.active {{ background:#111827; color:#fff; }}
+  .hint {{ margin-left:auto; background:#111827; color:#fff; padding:6px 12px; border-radius:999px; font-size:13px; }}
+  .reset {{ padding:6px 14px; border:none; border-radius:999px; background:#e5e7eb; color:#111827;
+            font-size:13px; cursor:pointer; }}
+  .reset:hover {{ background:#d1d5db; }}
 </style>
 </head>
 <body>
 <div class="card">
+  <div class="tabs">
+    <a href="dashboard.html" class="active">Commute modes</a>
+    <a href="kmeans_dashboard.html">K-means clusters</a>
+  </div>
   <h1>What shapes a commute to campus?</h1>
   <p class="sub">Pick a weather or day, click map origins, drag a distance range on the scatter, or click the legend to isolate a mode. Use the cluster slider to color trips on the map.</p>
   <div class="filters">
     <label>Weather <select id="weather">{options_html(weathers)}</select></label>
     <label>Day <select id="day">{options_html(days_order)}</select></label>
+    <span class="hint">Hold shift to select specific origins or transport modes</span>
   </div>
   <div id="vis"></div>
 </div>
