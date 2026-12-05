@@ -17,15 +17,28 @@
   .filters label { font-weight:600; color:#374151; font-size:14px; display:flex; align-items:center; gap:8px; }
   .filters select { padding:6px 12px; border:1px solid #cbd5e1; border-radius:6px;
                      background:#fff; font-size:14px; }
+  .tabs { display:flex; gap:8px; margin-bottom:14px; }
+  .tabs a { padding:6px 14px; border-radius:999px; font-size:13px; text-decoration:none;
+             color:#374151; background:#e5e7eb; }
+  .tabs a.active { background:#111827; color:#fff; }
+  .hint { margin-left:auto; background:#111827; color:#fff; padding:6px 12px; border-radius:999px; font-size:13px; }
+  .reset { padding:6px 14px; border:none; border-radius:999px; background:#e5e7eb; color:#111827;
+            font-size:13px; cursor:pointer; }
+  .reset:hover { background:#d1d5db; }
 </style>
 </head>
 <body>
 <div class="card">
+  <div class="tabs">
+    <a href="dashboard.html" class="active">Commute modes</a>
+    <a href="kmeans_dashboard.html">K-means clusters</a>
+  </div>
   <h1>What shapes a commute to campus?</h1>
   <p class="sub">Pick a weather or day, click map origins, drag a distance range on the scatter, or click the legend to isolate a mode. Use the cluster slider to color trips on the map.</p>
   <div class="filters">
     <label>Weather <select id="weather"><option value="All">All</option><option value="Cloudy">Cloudy</option><option value="Raining">Raining</option><option value="Sunny">Sunny</option></select></label>
     <label>Day <select id="day"><option value="All">All</option><option value="Monday">Monday</option><option value="Tuesday">Tuesday</option><option value="Wednesday">Wednesday</option><option value="Thursday">Thursday</option><option value="Friday">Friday</option></select></label>
+    <span class="hint">Hold shift to select specific origins or transport modes</span>
   </div>
   <div id="vis"></div>
 </div>
@@ -13277,7 +13290,7 @@
         "type": "point"
       },
       "views": [
-        "view_55946e96621bfff8_0"
+        "view_f48305af59e033fe_0"
       ]
     },
     {
@@ -13289,7 +13302,7 @@
         "type": "interval"
       },
       "views": [
-        "view_3255761f53e49d77_1"
+        "view_2cd17cbb9fedd177_1"
       ]
     },
     {
@@ -13302,7 +13315,7 @@
         "type": "point"
       },
       "views": [
-        "view_3255761f53e49d77_1"
+        "view_2cd17cbb9fedd177_1"
       ]
     },
     {
@@ -136946,7 +136959,7 @@
                 "strokeWidth": 1,
                 "type": "circle"
               },
-              "name": "view_55946e96621bfff8_0",
+              "name": "view_f48305af59e033fe_0",
               "transform": [
                 {
                   "filter": "(weather_pick == 'All' || datum.weather == weather_pick) && (day_pick == 'All' || datum.day_of_week == day_pick)"
@@ -137108,7 +137121,7 @@
             "size": 64,
             "type": "circle"
           },
-          "name": "view_3255761f53e49d77_1",
+          "name": "view_2cd17cbb9fedd177_1",
           "title": "Drag a distance range; click legend to isolate a mode",
           "transform": [
             {
@@ -261175,7 +261188,7 @@
               -88.03,
               41.87
             ],
-            "scale": 5000,
+            "scale": 40000,
             "translate": [
               320.0,
               280.0
