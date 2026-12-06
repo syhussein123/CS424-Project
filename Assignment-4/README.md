@@ -2,61 +2,135 @@
 
 **Group Members:** Masa Milojkovic, Sara Alaidroos, Shuroq Hussein
 
-## Assignment 4:
+# Assignment 4: Findings
 
+## Task 1: Build your Final Visual Analytics Interface
 
-### Task 2:
+## Task 2: Investigate Your Data and Report Findings
 
-### Analytical question 1:
+### Analytical question 1
+
 Does picking a car or a train as a transportation mode change how long the commute takes for the people traveling the same distance?
 
 This relates to our first domain question: What is the biggest indicator that there will be a longer commute time in someone’s day?
 
-### Analytical process:
+### Analytical process
+
 I investigated the scatter plot and selected Transport Mode to be Car and Train. I then highlighted different distance ranges (10-20, 21-30,31-40) and then I looked at the lower 2 graphs and recorded data (Average commute by day and mode graph and Selected trips: average and spread by mode). Example picture: 
 
-### Finding 1:
+### Finding 1
+
 On average, the same commute distance will on average take longer by train than by car.
 
-### Supporting evidence: 
+### Supporting evidence
 
-| Range    | Average time Car         | Average time Train        
-| -------- | -----------------------  | ----------- 
-| 10–20 mi | 45.9 (n=12)              | 64.8 (n=10)    
-| 21–30 mi | 57.7 (n = 31)            | 64.3 (n=20)    
-| 31–40 mi | 68.6 (n = 12)            | 80.6 (n = 21) 
+| Range    | Average time Car         | Average time Train
+| -------- | -----------------------  | -----------
+| 10–20 mi | 45.9 (n=12)              | 64.8 (n=10)
+| 21–30 mi | 57.7 (n = 31)            | 64.3 (n=20)
+| 31–40 mi | 68.6 (n = 12)            | 80.6 (n = 21)
 
 #### Notes for the process:
-* For the distance 10-20 miles, Graph 3 shows that Train has a greater average time in minutes for every single day of the week than car. I checked the total number of car and train data for each day to see if there is a day where one is much higher than the other, but everyday had almost the same number of car and train commutes so that had a minimal impact on the average commute in minutes. “Selected trips: average and spread by mode” shows the average across all days of the week, and that is shown in the table above. We can clearly see that for the distance range 10-20 miles, the train has the longer average commute time 45.9 mins vs 64.8 mins.
-<img width="461" height="383" alt="1" src="https://github.com/user-attachments/assets/60f81e65-7034-42fe-a50c-99fb1f8e8bfa" />
 
+* For the distance 10-20 miles, Graph 3 shows that Train has a greater average time in minutes for every single day of the week than car. I checked the total number of car and train data for each day to see if there is a day where one is much higher than the other, but everyday had almost the same number of car and train commutes so that had a minimal impact on the average commute in minutes. “Selected trips: average and spread by mode” shows the average across all days of the week, and that is shown in the table above. We can clearly see that for the distance range 10-20 miles, the train has the longer average commute time 45.9 mins vs 64.8 mins.*
+<img width="461" height="383" alt="1" src="https://github.com/user-attachments/assets/60f81e65-7034-42fe-a50c-99fb1f8e8bfa" />
 
 * For distance ~21 - 30 miles, ‘Average commute by day and mode’ shows that Train on average takes longer than Car on any day of the week. I checked again for the number of cars and trains for each day and they were again very similar, the only day I noticed a bigger difference was Wednesday where we had 8 car commutes and 4 train commutes, however the trains still took longer. ‘Selected trips: average and spread by mode’ graph shows that Train on average takes 64.3 minutes while Car takes 57.7 minutes for this distance range.
 <img width="462" height="391" alt="2" src="https://github.com/user-attachments/assets/ef32c15a-e0ce-4c88-935f-4458cfbb10ee" />
 
-  
 * For distances 31-40 miles, the same trend is present: Train commute takes longer on average for every single day of the week. The commute time from ‘Selected trips: average and spread by mode’ shows that Train on average needs 80.6 minutes and Car needs 68.6 minutes to travel the same distance. This is consistent with previous two distances inspected which is a strong reason to conclude our finding.
 <img width="459" height="383" alt="3" src="https://github.com/user-attachments/assets/1fb42f13-09c5-416c-ad4f-7fb5d9d66d3b" />
 
-
 * One thing to notice is that for  the greatest range distance inspected (31 - 40), the train is the more popular transportation type. This also answers one of our questions we had throughout the assignment on how the distance from UIC changes the transportation mode choice.
 
-### Interpretation and limitations:
+### Interpretation and limitations
+
 All checks for different distance ranges show us the same pattern, which made us conclude that the distance alone is not the strongest predictor of length of commute but the mode of transportation as well. Specifically, people that use trains on average have a greater commute time. Some limitations where uncertainty might arise is the fact that respondents most likely estimated their commute time and rounded it up or down, this wouldn’t change our results by too much but one way to address is would be to make it clear on the form that it’s important to have the exact time of commute and not the estimate.
 
+### One Question our data could not adequately resolve
 
-### One Question our data could not adequately resolve:
 Does weather affect transportation modes for people who walk or bike to UIC?
 
 This was one of our original domain questions, however, after looking at the respondents' data, we concluded that we can’t resolve this. The bike has only a few data points, and a new form that we created throughout the project is collecting one day per submission, which made it impossible for us to track whether the same person is going to change their transportation mode depending on the weather.
 
+## Task 3: Document the Evolution of Your Project
 
+### Questions and Data 
 
+Our original domain questions from Assignment #1 were very broad. We came up with the following four initial questions:
 
+* What is the biggest indicator that there will be longer commute times in someone’s day?
+* Does neighborhood/distance predict transportation mode choice?
+* Does weather affect transportation modes unequally?
+* Is there a “worse day to commute”?
 
+Originally, our data limited what we could ask. The original data consisted of distance and commute time across 15 minute ranges, starting location was free text, and entries were collected on a weekly basis, causing a lot of our data to become aggregated or unstandardized.
 
+The original domain questions were also too narrow in regards to what the data could support. We thought that question 3 and 4 were difficult to support given the data we collected. So we decided to revisit to the following:
 
+* Does weather affect transportation modes for people who walk or bike to UIC?
+* Is there a day when the commute takes longer compared to the rest of the week?
 
+The Assignment #2 guiding questions, such as which mode the majority uses and which time windows have the most commuters, acted as a checkpoint for which questions the data could effectively support.
 
+Our data collection also revealed limitations because of the format of the dataset and variable types. Examples included the need to clean the data because of entries where students submitted 12:30 AM rather than PM. Or where mileage didn’t line up with the starting location, so we utilized commutes coming from nearby or the same cities in order to gain a more accurate mileage. Our sample data also skews towards more students we know, generally in engineering and computer science. These limitations have an effect on how far any finding can be generalized.
 
+The question that drove our final analysis changed the most. Assignment 4 asks whether the choice between car and train changes how long a same-distance commute takes. That question came from Assignment 1’s question one and two combined, and it only became supported by our data after the form change. Overall, the idea that we are trying to support with these questions is “What shapes a commute to campus?”
 
+### Visualization Design
+
+Our original sketches in Assignment 1 covered five overall different designs:
+
+* Daily count bar charts
+* Line charts of departure times based on weather, mode of transportation, or day
+* Stacked bar charts of distance by mode
+* Per-respondent line charts by day
+* Weather and commute type heat maps
+
+We noticed during the sketch and ideation phase, that most of these sketches assumed precision that we did not have, and the heatmaps relied on eyeballed shading.
+
+Assignment 2 is where we decided to rebuild the ideas we originally had with real data. We originally used a plotly line chart of commute time by mode using 5-minute windows. Our bike and carpool data was shown as dots because they had too few trips for a  curve. Then we went back and made a couple changes because we felt like it didn’t accurately represent our dataset. The Vega-Lite version paired a weather-by-duration heatmap with a distance-by-duration scatterplot colored by mode. At first we thought to use a weather dropdown list to filter the charts, but we removed it because filtering collapsed the heatmap to one column and destroyed the comparison it was meant to show. Instead we had it set so that clicking a heatmap cell to highlight trips in the scatterplot replaced it.
+
+Assignment 3 is where we turned the scatterplot into the main focus of the user study. We made a static and interactive version with three features:
+
+* Dragging a distance range to update a linked bar chart and isolate the spread selected
+* Clicking modes in the legend to isolate based on transportation mode
+* Hovering over specific marks on the scatterplot to reveal specific trip details in a pop up.
+
+In Assignment 4, we moved from separate visualization charts, to a coordinated dashboard. We also split it into two pages. One page is based on just the original data and transportation modes, the second page was an implementation of K-Means Clustering, and organizes our data points into k-amount of clusters based on the selection of the user, and displays and allows you to interact with the data based on clusters. The commute-mode page keeps the origin map and the shift-click select that we implemented. We also plotted the cities onto a map of Illinois to grant the user more information about where specific cities are located. In this final dashboard, we revisited a couple of designs and ideas we generated in earlier Assignments, but with our new data: 
+
+* **Overplotting:** Assignment 2 suggested transparency or jitter. The Assignment 4 scatterplot uses opacity and the trip map offsets each origin’s dot by a seeded random nudge in order to ensure that all data points were seen by the user. 
+* **Legend behavior:** Assignment 3 found that isolating a mode made the other modes disappear from the summary. Our Assignment 3 report proposed fading the unselected modes instead, and now our Assignment 3 visualizations do so. 
+* **Composition:** Assignment 1 had a stacked bar of mode by distance. The 100% stacked bars we first tried to implement into our dashboard for cluster comparisons were hard to read, so we replaced them with shared heatmaps so the user can see what defines different clusters. 
+* A dropdown menu was revisited for weather and day isolation, but it filters the charts without removing comparisons. That is the opposite of the lesson from Assignment 2 and is worth nothing since this is where we reversed an earlier decision made in order to effectively support domain questions. 
+
+### Evaluation and What it Changed:
+
+Our Assignment 3 study had 10 main participants after a 2 -participant pilot, we tested two hypotheses:
+
+* Brushing will improve accuracy and speed on comparison questions 
+* Interactive visualizations will help people compare modes at similar distances. 
+
+The pilot changed the way the study was framed, both pilot participants were confused about what the question “more consistent commute times” meant. So we reframed the question to define consistency as the smaller standard deviation and used the new reframed question for all main sessions. Pilot participants were also confused about what the term “brushing” meant in our instructions and didn’t know how to utilize the interactivity of the visualization. So in our main run, we decided to explain how to utilize the brushing tool and showed them an example of how to interact. 
+
+Task 1 (comparing average commute time) was correctly answered by all participants. Task 2 (comparing spread) had 4 responses that were wrong, and these came from Variant B of the question which covered the 30-40 mile range. The answer was the Car was a more consistent mode of transportation, but every participant answered the Train. 
+
+The speed hypothesis did not hold. Mean completion time was 16.0 seconds for static and 14.9 seconds for interactive. Interactive was faster only for Task 1, and it was slightly slower for Task 2. Several participants said they assumed the answers were Train, and some did not interact with the brush. We recorded this as a limitation and a sign that the procedure should tell participants not to assume a pattern from earlier answers.
+
+Those results shaped Assignment 4 in three ways. We now use a fading design instead of hiding unselected groups. We added the K-means page so that viewers can compare groups defined by the data instead of by mode alone. And we treated the conclusions as tentative, because a 10-person study cannot establish a difference that small.
+
+### Findings
+
+Assignment 4 produced a finding we did not expect. Our Assignment 1 assumption was that distance would be the main predictor of commute time, with mode following from distance. The brushed comparison showed that at the same distance, the train takes longer on average than the car. The gap appears at each range we checked: 45.9 minutes by car against 64.8 by train at 10 to 20 miles, 57.7 against 64.3 at 21 to 30 miles, and 68.6 against 80.6 at 31 to 40 miles. The same ordering was held on each weekday we checked, so day-of-week does not explain it.
+
+That result changes the question we are asking. Our original question was which single attribute predicts a longer commute. The finding suggests mode matters on its own, not only as a route to distance. It also raises a new question we cannot yet answer: whether the train's longer times reflect the trains themselves or the longer walks and transfers that come with them, which our data does not record.
+
+The data also showed patterns we had not expected. Car commute times were far more spread out than train times at the same distance, which the scatterplot made visible. Bike and Carpool have too few trips to say anything, and our Assignment 2 findings about Bike, where all trips fell in one time window, still stand.
+
+### Overall how our approaches evolved
+
+Our approach moved from broad questions to a specific one, and from single charts to a coordinated dashboard. Assignment 1 started with four broad domain questions and sketches that assumed more precision than our data had. The form change in Assignment 2 forced us to narrow those questions to what the data could support and rebuild the visualizations with real values, which took us from a Plotly line chart to a linked heatmap and scatterplot. Assignment 3 turned that scatterplot into the focus of a user study, and its results pushed us toward fading unselected groups instead of hiding them. Assignment 4 brought these lessons together in a dashboard split across two pages, and it surfaced a finding we did not expect: at the same distance, trains take longer than cars. Across the project, the main shift was from asking which single attribute predicts a longer commute to asking how distance and mode work together. Each change came from a limitation we found in either the data or our evaluation.
+
+## Task 4: Development Process and Individual Contributions 
+
+## Extra Credit
