@@ -130,3 +130,7 @@ The data also showed patterns we had not expected. Car commute times were far mo
 ### Overall how our approaches evolved
 
 Our approach moved from broad questions to a specific one, and from single charts to a coordinated dashboard. Assignment 1 started with four broad domain questions and sketches that assumed more precision than our data had. The form change in Assignment 2 forced us to narrow those questions to what the data could support and rebuild the visualizations with real values, which took us from a Plotly line chart to a linked heatmap and scatterplot. Assignment 3 turned that scatterplot into the focus of a user study, and its results pushed us toward fading unselected groups instead of hiding them. Assignment 4 brought these lessons together in a dashboard split across two pages, and it surfaced a finding we did not expect: at the same distance, trains take longer than cars. Across the project, the main shift was from asking which single attribute predicts a longer commute to asking how distance and mode work together. Each change came from a limitation we found in either the data or our evaluation.
+
+## Task 4: Development Process and Individual Contributions 
+
+## Extra Credit
