@@ -10,7 +10,7 @@
 
 Our interface is two linked pages, `dashboard.html` and `kmeans_dashboard`, and can be flipped between with a tab filter at the top of our interface built with Altair (Vega-Lite) and a small HTML/JavaScript wrapper. It addresses one question: **what shapes a commute to campus?** The three factors we examine are *where* people start (origin), *how* they travel (mode), and *conditions* (weather and day of the week). Every view responds to the same shared selections, so the page works as one analysis tool rather than separate charts.
 
-
+<img width="1763" height="985" alt="image" src="https://github.com/user-attachments/assets/6e1a9fa9-032a-4040-84c5-5d1e7ca2e448" />
 
 ### Views
 
@@ -20,7 +20,6 @@ Our interface is two linked pages, `dashboard.html` and `kmeans_dashboard`, and 
 | **Distance vs. duration scatterplot** | Every trip, colored by transport mode. | How does commute time grow with distance, and how does that differ by mode? |
 | **Average commute by day and mode** | Grouped bars for Monday to Friday, split by mode. | Is a given day worse, and is that driven by one mode? |
 | **Mode summary** | Mean commute time and ±1 SD per mode, with trip counts in tooltips. | Which mode is faster, and which is more consistent, for the current selection? |
-| **[K-means cluster panel, extra credit]** | *[One sentence from the teammate who built it]* | *[Which question it supports]* |
 
 Each view answers a different question: the map is spatial, the scatterplot relates distance to time, the bars show variation across days, and the summary compares modes statistically. None of them repeats another.
 
@@ -58,7 +57,7 @@ Assignment 3 had a scatterplot with a brush-linked mode summary. The new additio
 
 ### Evaluation-driven refinements
 
-Our Assignment 3 study compared a static (small multiples) and an interactive scatterplot on two tasks: comparing average commute time (Task 1) and comparing consistency (Task 2) for Car vs. Train. After a pilot (P01-P02), 10 participants (P03-P12) answered 40 questions. Interactive accuracy was 95% vs. 85% for static, and mean time was 14.9 s vs. 16.0 s. Task 1 was answered correctly every time. All four errors were Task 2, Variant B (30-40 miles).
+Our Assignment 3 study compared a static and an interactive scatterplot on two tasks: comparing average commute time (Task 1) and comparing consistency (Task 2) for Car vs. Train. After a pilot (P01-P02), 10 participants (P03-P12) answered 40 questions. Interactive accuracy was 95% vs. 85% for static, and mean time was 14.9 s vs. 16.0 s. Task 1 was answered correctly every time. All four errors were Task 2, Variant B (30-40 miles).
 
 #### Refinement 1: Linking the legend across every view
 
@@ -66,8 +65,10 @@ Our Assignment 3 study compared a static (small multiples) and an interactive sc
 - **Change:** In the final interface, clicking a mode in the legend filters the origin map, scatterplot, day bars, and mode summary at once. A viewer can ask "where do Train trips come from?" or "is Monday worse for Car only?" with one click.
 
 - **Before:** Assignment 3 screenshot with a mode selected (two views react) 
+<img width="1295" height="565" alt="image" src="https://github.com/user-attachments/assets/8e9f3c8d-ac0d-4948-a799-042795d9f739" />
 
-- **After:** final dashboard with the same mode selected (all four views react)=
+- **After:** final dashboard with the same mode selected (all four views react)
+  <img width="1285" height="966" alt="image" src="https://github.com/user-attachments/assets/37d6f572-b2df-46eb-9757-892f0cbacc37" />
 
 #### Refinement 2: Keeping brushing and the linked summary as the core interaction
 
@@ -75,9 +76,10 @@ Our Assignment 3 study compared a static (small multiples) and an interactive sc
 - **Decision:** We kept the brush-linked mode summary (mean, ±1 SD, trip count) as the central comparison tool and connected it to the new views. Brushing a distance range now also updates the day bars, so a viewer can check whether a pattern at similar distances holds across days.
 
 - **Before:** Assignment 3 brush with linked summary
+<img width="1352" height="586" alt="image" src="https://github.com/user-attachments/assets/c7e78fea-ecc5-48a7-ad93-1c4a46f22a67" />
 
 - **After:** final dashboard with the same brush also updating the day bars
-
+<img width="1232" height="853" alt="image" src="https://github.com/user-attachments/assets/6ef92bfe-dc4a-4343-99cc-733566114ea6" />
 
 ## Implementation notes
 
@@ -85,7 +87,6 @@ Our Assignment 3 study compared a static (small multiples) and an interactive sc
 - Run with `python source-code/dashboard.py`, then open `dashboard.html`. An internet connection is needed for the basemap and script libraries.
 - Origin coordinates are approximate town or neighborhood centers, not exact addresses. Responses whose origin was "Chicago (unspecified)", "Suburb (unspecified)", or "Other" have no map position, but they still appear in all other views.
 - Weather and day dropdowns are HTML controls that set the same parameters the charts read, which lets the filter bar sit above the charts.
-
 
 ## Task 2: Investigate Your Data and Report Findings
 
