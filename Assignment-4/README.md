@@ -169,9 +169,16 @@ Our original sketches in Assignment 1 covered five overall different designs:
 * Per-respondent line charts by day
 * Weather and commute type heat maps
 
+<img src="../Assignment-1/Task5Sketch4.png" alt="Assignment 1 Task 5 Sketch" height="400" /> 
+<img src="../Assignment-1/Task5Sketch5.png" alt="Assignment 1 Task 5 Sketch" height="400" /> 
+<img src="../Assignment-1/Task5Sketch6.png" alt="Assignment 1 Task 5 Sketch" height="400" /> 
+
 We noticed during the sketch and ideation phase, that most of these sketches assumed precision that we did not have, and the heatmaps relied on eyeballed shading.
 
 Assignment 2 is where we decided to rebuild the ideas we originally had with real data. We originally used a plotly line chart of commute time by mode using 5-minute windows. Our bike and carpool data was shown as dots because they had too few trips for a  curve. Then we went back and made a couple changes because we felt like it didn’t accurately represent our dataset. The Vega-Lite version paired a weather-by-duration heatmap with a distance-by-duration scatterplot colored by mode. At first we thought to use a weather dropdown list to filter the charts, but we removed it because filtering collapsed the heatmap to one column and destroyed the comparison it was meant to show. Instead we had it set so that clicking a heatmap cell to highlight trips in the scatterplot replaced it.
+
+<img src="../figures/Assignment-2/task5_plotly_static.png" alt="Assignment 2 Visualization" height="400" />
+<img src="../figures/Assignment-2/task5_vega_static.png" alt="Assignment 2 Visualization" height="400" />
 
 Assignment 3 is where we turned the scatterplot into the main focus of the user study. We made a static and interactive version with three features:
 
@@ -179,12 +186,21 @@ Assignment 3 is where we turned the scatterplot into the main focus of the user 
 * Clicking modes in the legend to isolate based on transportation mode
 * Hovering over specific marks on the scatterplot to reveal specific trip details in a pop up.
 
+<img src="../figures/Assignment-3/scatterplotStatic.png" alt="Assignment 2 Visualization" height="400" />
+<img src="../figures/Assignment-3/interactiveScreenshot.png" alt="Assignment 2 Visualization" height="400" />
+<img src="../figures/Assignment-3/filteringinteractivevisualizaiton.png" alt="Assignment 2 Visualization" height="400" />
+
 In Assignment 4, we moved from separate visualization charts, to a coordinated dashboard. We also split it into two pages. One page is based on just the original data and transportation modes, the second page was an implementation of K-Means Clustering, and organizes our data points into k-amount of clusters based on the selection of the user, and displays and allows you to interact with the data based on clusters. The commute-mode page keeps the origin map and the shift-click select that we implemented. We also plotted the cities onto a map of Illinois to grant the user more information about where specific cities are located. In this final dashboard, we revisited a couple of designs and ideas we generated in earlier Assignments, but with our new data: 
 
 * **Overplotting:** Assignment 2 suggested transparency or jitter. The Assignment 4 scatterplot uses opacity and the trip map offsets each origin’s dot by a seeded random nudge in order to ensure that all data points were seen by the user. 
 * **Legend behavior:** Assignment 3 found that isolating a mode made the other modes disappear from the summary. Our Assignment 3 report proposed fading the unselected modes instead, and now our Assignment 3 visualizations do so. 
 * **Composition:** Assignment 1 had a stacked bar of mode by distance. The 100% stacked bars we first tried to implement into our dashboard for cluster comparisons were hard to read, so we replaced them with shared heatmaps so the user can see what defines different clusters. 
-* A dropdown menu was revisited for weather and day isolation, but it filters the charts without removing comparisons. That is the opposite of the lesson from Assignment 2 and is worth nothing since this is where we reversed an earlier decision made in order to effectively support domain questions. 
+* A dropdown menu was revisited for weather and day isolation, but it filters the charts without removing comparisons. That is the opposite of the lesson from Assignment 2 and is worth nothing since this is where we reversed an earlier decision made in order to effectively support domain questions.
+
+Below are some static screenshots of the dashboard, as well as the extra credit portion we implemented with k-means clustering. You can launch them directly by opening dashboard.html or kmeans_dashboard.html in browser. Both are linked together through html tabs. So only one needs to be launched to access both.
+
+<img src="figures/dash.png" alt="Assignment 4 Dashboard" height="500" />
+<img src="figures/kmeans.png" alt="Assignment 4 Kmeans" height="500" />
 
 ### Evaluation and What it Changed:
 
