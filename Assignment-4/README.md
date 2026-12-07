@@ -139,7 +139,7 @@ This was one of our original domain questions, however, after looking at the res
 
 ### Questions and Data 
 
-Our original domain questions from Assignment #1 were very broad. We came up with the following four initial questions:
+Our original domain questions from `Assignment #1` were very broad. We came up with the following four initial questions:
 
 * What is the biggest indicator that there will be longer commute times in someone’s day?
 * Does neighborhood/distance predict transportation mode choice?
@@ -153,15 +153,15 @@ The original domain questions were also too narrow in regards to what the data c
 * Does weather affect transportation modes for people who walk or bike to UIC?
 * Is there a day when the commute takes longer compared to the rest of the week?
 
-The Assignment #2 guiding questions, such as which mode the majority uses and which time windows have the most commuters, acted as a checkpoint for which questions the data could effectively support.
+The `Assignment #2` guiding questions, such as which mode the majority uses and which time windows have the most commuters, acted as a checkpoint for which questions the data could effectively support.
 
 Our data collection also revealed limitations because of the format of the dataset and variable types. Examples included the need to clean the data because of entries where students submitted 12:30 AM rather than PM. Or where mileage didn’t line up with the starting location, so we utilized commutes coming from nearby or the same cities in order to gain a more accurate mileage. Our sample data also skews towards more students we know, generally in engineering and computer science. These limitations have an effect on how far any finding can be generalized.
 
-The question that drove our final analysis changed the most. Assignment 4 asks whether the choice between car and train changes how long a same-distance commute takes. That question came from Assignment 1’s question one and two combined, and it only became supported by our data after the form change. Overall, the idea that we are trying to support with these questions is “What shapes a commute to campus?”
+The question that drove our final analysis changed the most. `Assignment 4` asks whether the choice between car and train changes how long a same-distance commute takes. That question came from `Assignment 1`’s question one and two combined, and it only became supported by our data after the form change. Overall, the idea that we are trying to support with these questions is “What shapes a commute to campus?”
 
 ### Visualization Design
 
-Our original sketches in Assignment 1 covered five overall different designs:
+Our original sketches in `Assignment 1` covered five overall different designs:
 
 * Daily count bar charts
 * Line charts of departure times based on weather, mode of transportation, or day
@@ -175,36 +175,36 @@ Our original sketches in Assignment 1 covered five overall different designs:
 
 We noticed during the sketch and ideation phase, that most of these sketches assumed precision that we did not have, and the heatmaps relied on eyeballed shading.
 
-Assignment 2 is where we decided to rebuild the ideas we originally had with real data. We originally used a plotly line chart of commute time by mode using 5-minute windows. Our bike and carpool data was shown as dots because they had too few trips for a  curve. Then we went back and made a couple changes because we felt like it didn’t accurately represent our dataset. The Vega-Lite version paired a weather-by-duration heatmap with a distance-by-duration scatterplot colored by mode. At first we thought to use a weather dropdown list to filter the charts, but we removed it because filtering collapsed the heatmap to one column and destroyed the comparison it was meant to show. Instead we had it set so that clicking a heatmap cell to highlight trips in the scatterplot replaced it.
+`Assignment 2` is where we decided to rebuild the ideas we originally had with real data. We originally used a plotly line chart of commute time by mode using 5-minute windows. Our bike and carpool data was shown as dots because they had too few trips for a  curve. Then we went back and made a couple changes because we felt like it didn’t accurately represent our dataset. The Vega-Lite version paired a weather-by-duration heatmap with a distance-by-duration scatterplot colored by mode. At first we thought to use a weather dropdown list to filter the charts, but we removed it because filtering collapsed the heatmap to one column and destroyed the comparison it was meant to show. Instead we had it set so that clicking a heatmap cell to highlight trips in the scatterplot replaced it.
 
 <img src="../figures/Assignment-2/task5_plotly_static.png" alt="Assignment 2 Visualization" height="400" />
 <img src="../figures/Assignment-2/task5_vega_static.png" alt="Assignment 2 Visualization" height="400" />
 
-Assignment 3 is where we turned the scatterplot into the main focus of the user study. We made a static and interactive version with three features:
+`Assignment 3` is where we turned the scatterplot into the main focus of the user study. We made a static and interactive version with three features:
 
 * Dragging a distance range to update a linked bar chart and isolate the spread selected
 * Clicking modes in the legend to isolate based on transportation mode
 * Hovering over specific marks on the scatterplot to reveal specific trip details in a pop up.
 
-<img src="../figures/Assignment-3/scatterplotStatic.png" alt="Assignment 2 Visualization" height="400" />
-<img src="../figures/Assignment-3/interactiveScreenshot.png" alt="Assignment 2 Visualization" height="400" />
-<img src="../figures/Assignment-3/filteringinteractivevisualizaiton.png" alt="Assignment 2 Visualization" height="400" />
+<img src="../figures/Assignment-3/scatterplotStatic.png" alt="Assignment 3 Visualization" height="400" />
+<img src="../figures/Assignment-3/interactiveScreenshot.png" alt="Assignment 3 Visualization" height="400" />
+<img src="../figures/Assignment-3/filteringinteractivevisualizaiton.png" alt="Assignment 3 Visualization" height="400" />
 
-In Assignment 4, we moved from separate visualization charts, to a coordinated dashboard. We also split it into two pages. One page is based on just the original data and transportation modes, the second page was an implementation of K-Means Clustering, and organizes our data points into k-amount of clusters based on the selection of the user, and displays and allows you to interact with the data based on clusters. The commute-mode page keeps the origin map and the shift-click select that we implemented. We also plotted the cities onto a map of Illinois to grant the user more information about where specific cities are located. In this final dashboard, we revisited a couple of designs and ideas we generated in earlier Assignments, but with our new data: 
+In `Assignment 4`, we moved from separate visualization charts, to a coordinated dashboard. We also split it into two pages. One page is based on just the original data and transportation modes, the second page was an implementation of K-Means Clustering, and organizes our data points into k-amount of clusters based on the selection of the user, and displays and allows you to interact with the data based on clusters. The commute-mode page keeps the origin map and the shift-click select that we implemented. We also plotted the cities onto a map of Illinois to grant the user more information about where specific cities are located. In this final dashboard, we revisited a couple of designs and ideas we generated in earlier Assignments, but with our new data: 
 
-* **Overplotting:** Assignment 2 suggested transparency or jitter. The Assignment 4 scatterplot uses opacity and the trip map offsets each origin’s dot by a seeded random nudge in order to ensure that all data points were seen by the user. 
-* **Legend behavior:** Assignment 3 found that isolating a mode made the other modes disappear from the summary. Our Assignment 3 report proposed fading the unselected modes instead, and now our Assignment 3 visualizations do so. 
-* **Composition:** Assignment 1 had a stacked bar of mode by distance. The 100% stacked bars we first tried to implement into our dashboard for cluster comparisons were hard to read, so we replaced them with shared heatmaps so the user can see what defines different clusters. 
-* A dropdown menu was revisited for weather and day isolation, but it filters the charts without removing comparisons. That is the opposite of the lesson from Assignment 2 and is worth nothing since this is where we reversed an earlier decision made in order to effectively support domain questions.
+* **Overplotting:** `Assignment 2` suggested transparency or jitter. The `Assignment 4` scatterplot uses opacity and the trip map offsets each origin’s dot by a seeded random nudge in order to ensure that all data points were seen by the user. 
+* **Legend behavior:** `Assignment 3` found that isolating a mode made the other modes disappear from the summary. Our `Assignment 3` report proposed fading the unselected modes instead, and now our `Assignment 3` visualizations do so. 
+* **Composition:** `Assignment 1` had a stacked bar of mode by distance. The 100% stacked bars we first tried to implement into our dashboard for cluster comparisons were hard to read, so we replaced them with shared heatmaps so the user can see what defines different clusters. 
+* A dropdown menu was revisited for weather and day isolation, but it filters the charts without removing comparisons. That is the opposite of the lesson from `Assignment 2` and is worth nothing since this is where we reversed an earlier decision made in order to effectively support domain questions.
 
-Below are some static screenshots of the dashboard, as well as the extra credit portion we implemented with k-means clustering. You can launch them directly by opening dashboard.html or kmeans_dashboard.html in browser. Both are linked together through html tabs. So only one needs to be launched to access both.
+Below are some static screenshots of the dashboard, as well as the extra credit portion we implemented with k-means clustering. You can launch them directly by opening `dashboard.html` or `kmeans_dashboard.html` in browser. Both are linked together through html tabs. So only one needs to be launched to access both.
 
 <img src="figures/dash.png" alt="Assignment 4 Dashboard" height="500" />
 <img src="figures/kmeans.png" alt="Assignment 4 Kmeans" height="500" />
 
 ### Evaluation and What it Changed:
 
-Our Assignment 3 study had 10 main participants after a 2 -participant pilot, we tested two hypotheses:
+Our `Assignment 3` study had 10 main participants after a 2 -participant pilot, we tested two hypotheses:
 
 * Brushing will improve accuracy and speed on comparison questions 
 * Interactive visualizations will help people compare modes at similar distances. 
@@ -215,20 +215,25 @@ Task 1 (comparing average commute time) was correctly answered by all participan
 
 The speed hypothesis did not hold. Mean completion time was 16.0 seconds for static and 14.9 seconds for interactive. Interactive was faster only for Task 1, and it was slightly slower for Task 2. Several participants said they assumed the answers were Train, and some did not interact with the brush. We recorded this as a limitation and a sign that the procedure should tell participants not to assume a pattern from earlier answers.
 
-Those results shaped Assignment 4 in three ways. We now use a fading design instead of hiding unselected groups. We added the K-means page so that viewers can compare groups defined by the data instead of by mode alone. And we treated the conclusions as tentative, because a 10-person study cannot establish a difference that small.
+Those results shaped `Assignment 4` in three ways. We now use a fading design instead of hiding unselected groups. We added the K-means page so that viewers can compare groups defined by the data instead of by mode alone. And we treated the conclusions as tentative, because a 10-person study cannot establish a difference that small.
 
 ### Findings
 
-Assignment 4 produced a finding we did not expect. Our Assignment 1 assumption was that distance would be the main predictor of commute time, with mode following from distance. The brushed comparison showed that at the same distance, the train takes longer on average than the car. The gap appears at each range we checked: 45.9 minutes by car against 64.8 by train at 10 to 20 miles, 57.7 against 64.3 at 21 to 30 miles, and 68.6 against 80.6 at 31 to 40 miles. The same ordering was held on each weekday we checked, so day-of-week does not explain it.
+`Assignment 4` produced a finding we did not expect. Our `Assignment 1` assumption was that distance would be the main predictor of commute time, with mode following from distance. The brushed comparison showed that at the same distance, the train takes longer on average than the car. The gap appears at each range we checked: 45.9 minutes by car against 64.8 by train at 10 to 20 miles, 57.7 against 64.3 at 21 to 30 miles, and 68.6 against 80.6 at 31 to 40 miles. The same ordering was held on each weekday we checked, so day-of-week does not explain it.
 
 That result changes the question we are asking. Our original question was which single attribute predicts a longer commute. The finding suggests mode matters on its own, not only as a route to distance. It also raises a new question we cannot yet answer: whether the train's longer times reflect the trains themselves or the longer walks and transfers that come with them, which our data does not record.
 
-The data also showed patterns we had not expected. Car commute times were far more spread out than train times at the same distance, which the scatterplot made visible. Bike and Carpool have too few trips to say anything, and our Assignment 2 findings about Bike, where all trips fell in one time window, still stand.
+The data also showed patterns we had not expected. Car commute times were far more spread out than train times at the same distance, which the scatterplot made visible. Bike and Carpool have too few trips to say anything, and our `Assignment 2` findings about Bike, where all trips fell in one time window, still stand.
 
 ### Overall how our approaches evolved
 
-Our approach moved from broad questions to a specific one, and from single charts to a coordinated dashboard. Assignment 1 started with four broad domain questions and sketches that assumed more precision than our data had. The form change in Assignment 2 forced us to narrow those questions to what the data could support and rebuild the visualizations with real values, which took us from a Plotly line chart to a linked heatmap and scatterplot. Assignment 3 turned that scatterplot into the focus of a user study, and its results pushed us toward fading unselected groups instead of hiding them. Assignment 4 brought these lessons together in a dashboard split across two pages, and it surfaced a finding we did not expect: at the same distance, trains take longer than cars. Across the project, the main shift was from asking which single attribute predicts a longer commute to asking how distance and mode work together. Each change came from a limitation we found in either the data or our evaluation.
+Our approach moved from broad questions to a specific one, and from single charts to a coordinated dashboard. `Assignment 1` started with four broad domain questions and sketches that assumed more precision than our data had. The form change in `Assignment 2` forced us to narrow those questions to what the data could support and rebuild the visualizations with real values, which took us from a Plotly line chart to a linked heatmap and scatterplot. `Assignment 3` turned that scatterplot into the focus of a user study, and its results pushed us toward fading unselected groups instead of hiding them. `Assignment 4` brought these lessons together in a dashboard split across two pages, and it surfaced a finding we did not expect: at the same distance, trains take longer than cars. Across the project, the main shift was from asking which single attribute predicts a longer commute to asking how distance and mode work together. Each change came from a limitation we found in either the data or our evaluation.
 
-## Task 4: Development Process and Individual Contributions 
+## Task 4: Development Process and Individual Contributions
 
-## Extra Credit
+## Extra Credit: Interactive K-Means Clustering
+As mentioned earlier, we extended the interface with an interactive k-means clustering layer on its own page, linked to the commute-mode dashboard by tabs. Trips are grouped on five standardized features: distance, commute duration, departure hour, and one-hot encoded weather, transport mode, and day of week. A slider sets the number of clusters (k) from 2 to 8, and the page updates in place. The trip map colors each dot by its cluster, the cluster summary shows each cluster's average and spread in commute time, and the heatmaps show what share of each cluster takes each mode and experiences each weather condition. Clicking a cluster in the legend highlights it across the trip map, scatterplot, day bars, and summary. Because the clusterings are precomputed for every value of k, changing the slider is immediate.
+
+The feature serves our domain questions directly. For the first question, what indicates a longer commute, the clusters at k=4 averaged roughly 10, 16, 51, and 73 minutes, so the groups separate clearly by commute length. The longest-commute cluster consists of 99% train entries, and 40% cloudy, 31% Raining, and 28% sunny. Suggesting that train commutes are fairly consistent over weather, but longer commute times may mostly consist of train rides. For the second question, whether distance predicts mode, the mode-share heatmap shows whether the clusters separate by how far people travel. For the third, the weather heatmap shows whether any cluster depends on conditions. Moving the slider lets a viewer check whether a pattern holds at coarser or finer groupings, which is the analytical interaction the assignment asks for.
+
+The method has several limitations. Choosing k is a judgment call, and the data does not pick a single correct value. K-means assumes roughly round clusters and treats every standardized feature as equally important, so the one-hot columns can push clusters toward categorical splits. Duration is one of the clustering inputs, so differences in commute time between clusters are partly built in and should not be read as an independent result. With 246 trips, small clusters may reflect a few people's habits. Results also depend on the feature set and the random seed. We fixed the seed (random_state=0) for reproducibility, but a different seed or feature set could produce different groups.
