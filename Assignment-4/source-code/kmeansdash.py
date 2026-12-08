@@ -47,12 +47,8 @@ if missing:
 df = df.merge(coords, on="location_clean", how="left")
 
 
-# =====================================================================
 # K-means: precompute clusterings for k = 2..8 (one column per k).
 # The k slider chooses which column every chart reads.
-#   - features: distance_miles, duration_minutes, depart hour, plus one-hot
-#     weather / mode / day. Scale everything (StandardScaler) first.
-# =====================================================================
 def add_cluster_columns(df):
     depart = pd.to_datetime(df["depart_time"], format="%H:%M:%S")
     X_num = pd.DataFrame({

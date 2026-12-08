@@ -231,6 +231,73 @@ Our approach moved from broad questions to a specific one, and from single chart
 
 ## Task 4: Development Process and Individual Contributions
 
+### Substantive Technical Challenge #1
+
+**Precomputing K-Means vs Computing it Live**
+
+The K-means page lets the user change k from 2 to 8, and every chart should update. Early on, the page lagged when the slider moved, and some charts did not settle on the new value. We first assumed the cause was latency. Testing showed two separate problems: a real delay in updates, and formatting errors such as overlapping labels and numbers landing in the wrong cell.
+
+This was hard becasue Vega-Lite runs in the browser and cannot run scikit-learn. A live design would need either a server that reruns KMeans on every change or a JavaScript clustering implementation. In addition, an error in one Vega transform appeared to stop the whole update pass, so some charts kept old values while the rest of the page looked responsive. This made the lag and the stale values hard to tell apart.
+
+Approaches Considered:
+
+- Live clustering in the browser with JavaScript k-means or Pyodide. We rejected this because it adds a heavy dependency, and the results could differ from the Python run used for the rest of the analysis.
+- A Python server that reruns KMeans on each request. We rejected this because the assignment calls for a static HTML deliverable.
+- Precomputing a clustering for every k from 2 to 8 in pandas, with one column per k (`cluster_k2` through `cluster_k8`). The slider only chooses which column each chart reads.
+- A full data cube across k, weather, day, and distance bins. We considered it because the group had discussed data cubes, but it multiplies the rows every chart carries, and the only control that needed to be instant was k.
+
+We decided to utilize option 3 and extended it. `build_cluster_summary` and `build_share_table` precompute per-cluster statistics and category shares for each k, so the summary and heatmaps read small tables. with_cluster computes the active cluster from the slider inside Vega, so the trip map and scatterplot update without new data. For the formatting problems, we set `sort="ascending"` on the cluster axes, because `sort=None` used the order of rows in the data, which changed with k and reshuffled the columns. We also precomputed the low and high bounds for the error bars, which removed a calculated transform that was failing during updates.
+
+<img src="figures/kmeanscode.png" alt="Code Snippet of K Means Precomputations" height="500" />
+<img src="figures/kmeanscode2.png" alt="Code Snippet of K Means Precomputations" height="500" />
+
+Limitations include the following:
+
+- The slider only covers k from 2 to 8. Changing the clustering features or the range requires rerunning the script.
+- The heatmaps and the cluster summary read precomputed tables for all trips at each k, so they do not respond to the weather or day dropdowns or to the distance brush. The scatterplot and day bars still do.
+- The HTML file carries every precomputed table, so it grows as the grid of k values or filters grows.
+
+Learnings:
+
+- Measure before optimizing. We first treated the problem as latency, but most of what we saw was formatting and stale rendering.
+- Precomputing turns a computation problem into a lookup problem, but it also fixes which questions the page can answer. Any filter that has to stay live must either be built into the tables or handled by Vega.
+- When one view looks stuck, check the browser console before changing the data. A single failing transform can leave some charts updated and others stale.
+
+### Substantive Technical Challenge #2
+
+Insert one group member response 
+
+### Substantive Technical Challenge #3
+
+insert one group member response
+
+### Shuroq's Individual Contributions
+For Assignment-4, I primarily worked on the data preparation and the extra-credit K-Means portion on the final dashboard. My notable commits from the entire semester are listed in the table below:
+
+| Assignment | Commit(s) | Date | What I did |
+|---|---|---|---|
+| Assignment 2 | `94b5f14`, `1debd73` | Oct 16 | Cleaned the weather and transport mode columns and added the derived variables used by the charts. |
+| Assignment 2 | `65b1d46` | Oct 17 | Added to the Task 2 write-up on the data cleaning and the form revision. |
+| Assignment 2 | `947d871`, `a77f0b8`, `f62a8f3` | Oct 20 to 22 | Drafted and refined the Task 6 write-up on moving from the Plotly chart to the linked Vega-Lite views. |
+| Assignment 3 | `6728264`, `4d43318` | Nov 2 | Started the Task 2 evaluation design in the Assignment 3 write-up. |
+| Assignment 3 | `cd0960b`, `c26b685` | Nov 3 | Added the figures for the static and interactive scatterplots. |
+| Assignment 3 | `b9277d0` | Nov 9 | Added the Task 3 experiment files and results. My partners assisted me in this commit through google docs |
+| Assignment 4 | `9db39cb`, `c9d63bc` | Nov 21 | Restructured the repository into assignment folders so the paths match across the write-ups. |
+| Assignment 4 | `b7f91e1` | Nov 21 | Updated the final commute dataset for the Assignment 4 analysis. |
+| Assignment 4 | `15a263e`, `1b6dc67` | Nov 25 and Dec 4 | Built the K-means extra credit: precomputed clusterings for k from 2 to 8, the cluster-colored trip map, the cluster summary, and the basemap highway lines. |
+| Assignment 4 | `daf49dd`, `a5ff9b0`, `52c0fbc`, `4af5cc2` | Dec 5 and 6 | Added the Task 4 and extra credit headers, the Task 3 draft, the figure images, and the extra credit explanation. |
+
+I also wrote technical challenge #1 above on precomputing K-means, and I made the layout and linking changes for the two-page interface.
+
+### Sara's Individual Contributions
+
+### Masa's Individual Contributions
+
+### Overall Contributions
+Not all of our work shows up in the commit history. Much of our planning, drafting, and feedback happened in Google Docs, including outlines, task breakdowns, draft write-ups, and comments on each other's sections. Many of the decisions in this report were made there, such as the change to our domain questions after the form revision, the rewording of the Assignment 3 Task 2 question after the pilot, and the choice to replace the weather dropdown with click-to-explore. Commits record which files changed, but not the discussion that led to those changes, so the contribution table above understates the time we spent shaping the design.
+
+We met weekly as a group. In each meeting we reviewed the previous week's work, decided what to change, and assigned the next steps. We built on each other's work rather than working in isolation: one person's analysis often became the basis for another's visualization, and each visualization went through peer feedback before the next revision. That cycle of build, review, and revise is how the design moved through multiple iterations, from the sketches in Assignment 1 to the final two-page dashboard. We divided the work evenly across the assignments.
+
 ## Extra Credit: Interactive K-Means Clustering
 As mentioned earlier, we extended the interface with an interactive k-means clustering layer on its own page, linked to the commute-mode dashboard by tabs. Trips are grouped on five standardized features: distance, commute duration, departure hour, and one-hot encoded weather, transport mode, and day of week. A slider sets the number of clusters (k) from 2 to 8, and the page updates in place. The trip map colors each dot by its cluster, the cluster summary shows each cluster's average and spread in commute time, and the heatmaps show what share of each cluster takes each mode and experiences each weather condition. Clicking a cluster in the legend highlights it across the trip map, scatterplot, day bars, and summary. Because the clusterings are precomputed for every value of k, changing the slider is immediate.
 
