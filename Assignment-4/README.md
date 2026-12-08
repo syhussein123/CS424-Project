@@ -265,7 +265,56 @@ Learnings:
 
 ### Substantive Technical Challenge #2
 
-Insert one group member response 
+**Coordinating one set of filters across four linked views**
+
+Our final dashboard has five controls (weather, day, map selection, distance brush, legend) that must update four charts (origin map, scatterplot, day-of-week bars, mode summary). Making them behave as one system, and not as four separate charts, took several attempts.
+
+The technical problem: The first version of the weather filter was a dropdown bound to a point selection with an "All" option. Choosing "All" grayed out every point in the scatterplot. The cause was that "All" is not a value in the `weather` column. A point selection only matches rows whose `weather` equals the selected value, so "All" matched nothing. Once that was fixed, a larger problem remained: each control had to affect some views and not others, and the views had to stay consistent with each other.
+
+Why it was challenging:
+
+- Vega-Lite lets a selection or parameter be defined on one chart and read by others only through filter expressions, so every chart needs its own chain of `transform_filter` calls, and a mistake in one chain affects that chart alone and fails silently.
+- The controls have different meanings. Weather should remove rows from every chart. Day should filter the map, scatterplot, and summary, but the day bars need to keep all five days visible so they can be compared. The legend should affect all four views, and the brush should affect only the two charts that summarize the brushed trips.
+- Each chart has its own color scale. Without extra settings, Vega-Lite tried to merge them into one shared scale and legend.
+
+Approaches considered:
+1. A point selection bound to a dropdown with `init` set to "All". This is the version that grayed out everything, because "All" is not in the data.
+2. Adding an "All" row or value to the dataset. We rejected this because it would pollute the data and double-count trips in the aggregates.
+3. A weather dropdown that filtered both charts of the Assignment 2 heatmap and scatterplot. It worked technically, but filtering collapsed the heatmap to a single column and removed the comparison the chart was built to show, so we redesigned it around click selection.
+4. Plain parameters with explicit filter expressions that handle "All" themselves, shared by all four charts. This is what we kept.
+
+Resolution: The first version of the weather dropdown grayed out every point when "All" was chosen. We replaced the selections with two plain parameters and wrote the "All" case into the expression itself:
+
+<img width="757" height="67" alt="image" src="https://github.com/user-attachments/assets/e7945378-cfc2-4fc0-afcf-1d9c90e873f8" />
+
+Each chart then applies exactly the subset of filters that fits its question:
+
+| View | Filters applied | How it differs |
+|---|---|---|
+| Origin map | weather, day, legend | The map defines the origin selection, so it does not filter itself. |
+| Scatterplot | weather, day, map origins | The brush and legend fade points instead of removing them. |
+| Day bars | weather, map origins, brush, legend | Day uses `DAY_OK` as an opacity condition, so other days dim but stay visible. |
+| Mode summary | weather, day, map origins, brush, legend | Recomputes mean, SD, and trip count for the remaining trips. |
+
+For example, the day bars chain is:
+
+<img width="982" height="192" alt="image" src="https://github.com/user-attachments/assets/753619f7-820e-4ea1-92e7-010df993c182" />
+
+We set `resolve_scale(color="independent", size="independent")` on the concatenated charts so each view keeps its own legend. Selections are attached once, to the scatterplot via `add_params`, and the other charts read them through their filter chains.
+
+Final dashboard with locations set to Algonquin and Hanover Park, Day set to Wednesday and a distance range brushed on the scatterplot. The scatterplot fades trips outside the brush, the day bars dim the other days, and the mode summary recomputes for the selected trips:
+
+<img width="1237" height="957" alt="image" src="https://github.com/user-attachments/assets/93acaeba-9ae8-4a31-bfa5-5fb899bb4d3d" />
+
+Remaining limitations:
+- Filters apply to the commute-mode views only. The K-means heatmaps read precomputed tables, so they do not respond to the weather and day dropdowns or the brush. (Shuroq's Challenge #1 describes this.)
+- With about 250 responses, many combinations of weather, day, mode, and origin leave 1 or 2 trips in a bar. Tooltips show the trip counts, and we report findings as "in our sample".
+- Because every chart applies its own filter chain, adding a new control means editing all four charts.
+
+What we learned:
+- A filter option such as "All" has to be handled in the logic, not added as data. The selection matched exactly the values in the column, so "All" had nothing to match.
+- Coordinating views is mostly a design question about what each control should mean in each chart. Writing the table above before changing code would have saved us several rounds of trial and error.
+- Fading and filtering carry different meanings. Fading keeps a comparison available, and filtering removes it. We chose between them for each chart based on the question it answers. 
 
 ### Substantive Technical Challenge #3
 
@@ -290,6 +339,25 @@ For Assignment-4, I primarily worked on the data preparation and the extra-credi
 I also wrote technical challenge #1 above on precomputing K-means, and I made the layout and linking changes for the two-page interface.
 
 ### Sara's Individual Contributions
+For Assignment-4, I primarily worked on the main commute-mode dashboard: the origin map, the shared weather and day filters, and the linked scatterplot, day bars, and mode summary. I also wrote the Task 1 section of this report. My notable commits from the entire semester are listed in the table below:
+
+| Assignment | Commit(s) | Date | What I did |
+|---|---|---|---|
+| Assignment 1 | `82700d7`, `89b788d` | Oct 2 | Added the current dataset and the first Task 2 write-up in markdown format. |
+| Assignment 1 | `3ab3d18`, `1397e89`, 'dc292f4'| Oct 3 | Finalized the Task 2 and Task 6 write-ups and wrote my part of Task 5. |
+| Assignment 2 | `946195c`, `cb4fd95` | Oct 16 | Created the Assignment 2 write-up and Task 1, and added the first code files. |
+| Assignment 2 | `9a95abc`, `548badd`, `6382b6e` | Oct 19 | Wrote the code for my Task 4 visualizations, created their PNGs, and built the first Task 5 interaction. |
+| Assignment 2 | `548badd`, `7f4bb7d` | Oct 19 | Updated the write-up with Task 4, fixed formatting, and completed Task 5. |
+| Assignment 2 | `d7d021c`, `c4cbbf5`, `8f920b6`, `1b58840`, `b1cd072` | Oct 20 to 23 | Added the iteration image, README instructions, and the link to the write-up, and made final formatting updates. |
+| Assignment 3 | `4268388`, `f414ee7`, `b4d6ac6` | Nov 1 | Created the Assignment 2 and 3 folders, moved earlier files into them, started the Task 1 scripts, and updated the README paths. |
+| Assignment 3 | `871babd` | Nov 3 | Fixed the static scatterplots and reorganized the files. |
+| Assignment 3 | `b84ddc8`, `8a161bb`, `8b706bc` | Nov 9 | Added the Task 3 experiment results CSV, removed a duplicate file, and fixed the experiment file. |
+| Assignment 3 | `8b8d6fc` | Nov 13 | Fixed the static plot that rendered with empty panels and made small fixes to the Task 1 write-up. |
+| Assignment 4 | `b6a28df` | Nov 25 | Built the analytics interface: `source-code/dashboard.py` with the origin map, scatterplot, day-of-week bars, and mode summary linked by shared weather, day, map, brush, and legend filters, plus the origin coordinate lookup `data/lookups/location_coords.csv`. |
+| Assignment 4 | `0286f29` | Dec 5 | Wrote the Task 1 section of this README. |
+| Assignment 4 | `5bb6f98` | Dec 5 | Added the before and after images for the evaluation-driven refinements. |
+
+I also wrote technical challenge #2 above on coordinating one set of filters across four linked views.
 
 ### Masa's Individual Contributions
 
