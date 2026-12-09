@@ -129,6 +129,44 @@ On average, the same commute distance will on average take longer by train than 
 
 All checks for different distance ranges show us the same pattern, which made us conclude that the distance alone is not the strongest predictor of length of commute but the mode of transportation as well. Specifically, people that use trains on average have a greater commute time. Some limitations where uncertainty might arise is the fact that respondents most likely estimated their commute time and rounded it up or down, this wouldn’t change our results by too much but one way to address is would be to make it clear on the form that it’s important to have the exact time of commute and not the estimate.
 
+
+### Finding 2
+
+### Analytical question: 
+Does distance predict the mode someone might use to commute on campus?
+This relates to our second domain question: Does distance predict transportation mode choice? 
+
+### Analytical process: 
+The process followed the same idea and number as in our previous finding. This time, instead of the distance, we were looking at the number of people who use the same transportation type. In the scatter plot, we decided to inspect more distance ranges (0-10, 11-20, 21-30, 31-40, 41-50) but this time for all transportation modes. We recorded the number of people that used a specific transportation type by looking at the ‘Selected trips average and spread by mode’ and hovering over every mode to see the total number. We wrote everything in the table, from which we drew our conclusions for the finding. Here is an example picture of how we interacted with the interface. 
+
+<img width="935" height="780" alt="finding2" src="https://github.com/user-attachments/assets/64adbf62-31e9-4bbb-bb24-5e9ed13a2f92" />
+
+
+### Finding:
+Distance predicts the transportation mode choice. People living close to campus are more likely to choose walking, but as distance increases, so does the number of people who only use the car and train for transportation.
+
+### Supporting Evidence
+
+| Range    | Car    | Train  | Bus    | Walk  | Bike
+| -------- | ----   | ------ |-----   |-----  | ------
+| 0-10 mi  | n= 17  | n = 5  | n = 16 | n = 32| n = 5 
+| 11–20 mi | n = 32 | n = 34 | n = 0  | n = 0 | n = 0
+| 21–30 mi | n = 31 | n = 20 | n = 0  | n = 0 | n = 0
+| 31–40 mi | n = 12 | n = 21 | n = 0  | n = 0 | n = 0
+| 41-50 mi | n = 0  | n = 13 | n = 0  | n = 0 | n = 0  
+
+
+Notes: 
+* The table shows the total number of trips with the specific mode for the specific distance range. Some of the results we saw were something we expected, specifically for the closest and furthest distances (0-10 and 41-50), while we were surprised by the results for the middle distance range. 
+The 0-10 miles range shows the greatest variety of transportation modes being used, which is what we expected. The most popular mode is walking, and the least popular are bike and train
+* People who live in an 11- 20-mile range use only cars or trains as their transportation mode, which is not something that is expected. We thought there were going to be many more bus riders. The numbers of trains and cars are pretty similar for this distance range: 32 vs 34
+* We can see the change in the number of trains and cars for the distances 21-30 and 31-40. The car is a more popular option for the distance 21-30 miles (31 cars vs 20 trains), which was not that surprising for us because, from our previous finding, the commute by car on average takes less time for this distance range and mileage is not too high, so people probably believe that it still pays off in terms of gas. For the distance 31-40 miles, we can see that the train becomes a more popular option (12 cars and 21 trains), and even though we found out that at this distance commuting takes less time by car, it makes sense that people would prefer trains for miles this big.
+* People commuting 41-50 miles only use trains as their transportation mode (0 cars vs 13 trains)
+
+### Interpretation and limitations:
+The result suggests that distance has a great impact on the transportation mode someone might choose. We paid close attention to the middle-range distance because those are the ones where people don’t have a lot of choice in which mode to pick (people who live close to campus can walk, bike, or drive, while people living further away realistically only have cars and trains as options). One limitation for further distance ranges is that we don’t know whether people traveling the same distance but in different neighborhoods have different access to train stations or don’t have train lines to UIC at all, which might limit their ability to pick trains as an option. If we were to continue with this assignment, we would like to investigate the impact of lack of trains on our results and find in more detail which neighborhoods are impacted by this.
+
+
 ### One Question our data could not adequately resolve
 
 Does weather affect transportation modes for people who walk or bike to UIC?
