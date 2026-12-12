@@ -417,7 +417,7 @@ For Assignment-4, I primarily worked on the main commute-mode dashboard: the ori
 | Assignment | Commit(s) | Date | What I did |
 |---|---|---|---|
 | Assignment 1 | `82700d7`, `89b788d` | Oct 2 | Added the current dataset and the first Task 2 write-up in markdown format. |
-| Assignment 1 | `3ab3d18`, `1397e89`, 'dc292f4'| Oct 3 | Finalized the Task 2 and Task 6 write-ups and wrote my part of Task 5. |
+| Assignment 1 | `3ab3d18`, `1397e89`, `dc292f4`| Oct 3 | Finalized the Task 2 and Task 6 write-ups and wrote my part of Task 5. |
 | Assignment 2 | `946195c`, `cb4fd95` | Oct 16 | Created the Assignment 2 write-up and Task 1, and added the first code files. |
 | Assignment 2 | `9a95abc`, `548badd`, `6382b6e` | Oct 19 | Wrote the code for my Task 4 visualizations, created their PNGs, and built the first Task 5 interaction. |
 | Assignment 2 | `548badd`, `7f4bb7d` | Oct 19 | Updated the write-up with Task 4, fixed formatting, and completed Task 5. |
