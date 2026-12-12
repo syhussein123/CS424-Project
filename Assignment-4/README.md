@@ -166,6 +166,49 @@ The 0-10 miles range shows the greatest variety of transportation modes being us
 ### Interpretation and limitations:
 The result suggests that distance has a great impact on the transportation mode someone might choose. We paid close attention to the middle-range distance because those are the ones where people don’t have a lot of choice in which mode to pick (people who live close to campus can walk, bike, or drive, while people living further away realistically only have cars and trains as options). One limitation for further distance ranges is that we don’t know whether people traveling the same distance but in different neighborhoods have different access to train stations or don’t have train lines to UIC at all, which might limit their ability to pick trains as an option. If we were to continue with this assignment, we would like to investigate the impact of lack of trains on our results and find in more detail which neighborhoods are impacted by this.
 
+### Finding 3
+
+### Analytical question: 
+Is there a specific day of the week when a car commute takes longer compared to the rest of the week?
+
+This connects to our last domain question: Is there a day when the commute takes longer compared to the rest of the week?
+
+### Analytical process:
+We selected the Transport mode to be the car in the scatter plot. We then looked at an “Average commute by day and mode” graph and recorded the average number of minutes per trip for each day, Mon-Fri, and the number of trips. Once we recorded our values into the table, we went back to the scatter plot and selected the distance ranges that we previously saw had the greatest number of car commutes: 11-20 miles(n=32) and 21-30(n=31). We repeated the same process for both ranges. For each day, we wrote the average number of minutes and number of commutes. We wanted to compare these specific ranges with the first column of all mile ranges to see if the day with the largest average minutes of commute would stay the same or change, and based on that, we stated our finding. Example picture:
+
+<img width="464" height="386" alt="finding 3" src="https://github.com/user-attachments/assets/ce500a15-31c2-4837-8025-d0659e356e59" />
+
+### Finding: 
+Our analysis suggested that there is no specific day of the week where car commute consistently takes longer than for the other days. Checking different mile ranges showed us that the day with the longest average commute keeps changing.
+
+### Supporting evidence
+
+<img width="482" height="394" alt="finding 3-2" src="https://github.com/user-attachments/assets/ae2561d9-d422-470c-8b98-add135437e3d" />
+
+<img width="452" height="391" alt="finding 3-3" src="https://github.com/user-attachments/assets/7957562f-80e3-488c-b0e5-bb48bd61a378" />
+
+
+
+| Day of the week| Car trips avg time(mins)| Car trips avg time(mins) 11-20 miles| Car trips avg time(mins) 21-30 miles|
+| ---------------| ----------------------- | ------------------------------------|-------------------------------------   
+| Monday         | 49.3 (n = 24)           | 46.3(n = 7)                         | 55 (n = 6) |
+| Tuesday        | 51(n = 20)              |44.8(n = 9)                          | 63.9(n = 7)  
+| Wednesday      | 52.2(n = 17)            | 51.3(n = 4)                         | 54(n = 8)  
+| Thursday       | 54.8(n = 16)            | 48.4(n = 7)                         | 59.7(n = 6) 
+| Friday         | 49.1(n = 15)            | 39.4(n = 5)                         | 55.3(n = 4)
+
+
+#### Notes for the process:
+* The second column shows the average total minutes of commute for each day Mon-Fri. Looking only at this column, we could conclude that Thursday takes the longest, 54.8 mins. In order to check this, we were looking at specific mile ranges, 11-20 miles as well as 21-30 miles, to make sure that the trips we are looking at travel similar distances and be more accurate.
+* Friday seems to have the smallest average commute time: 49.1 mins. The difference between the average time on Thursday and Friday is only 5.7 mins
+* Looking at the third column for a range of 11-20 miles, we can see that now Wednesday is the day with the highest average commute time(51.3 mins), which is different from what we expected.
+* Similarly, for the range 21-30, we can see that now Tuesday is the day with the highest average commute time(63.9 mins), which differs from the previous 2 calculations
+* The thing to note is that in all cases, Friday had the lowest average commute time. This might suggest that traffic is lighter on Fridays and it’s a useful finding.
+* We were confident that there isn’t one specific day of the week when average commute time is significantly longer than for the rest, since for all our calculations it didn't show one consistent day.
+
+### Interpretation and limitations
+Our results suggest that the day of the week doesn’t have a strong impact on someone’s commute time. One limitation is that we ended up with very few data points per day once we split the data by mile ranges, which might have an impact on the final result for that day in case there was an outlier. Additionally, we chose cars as a transportation mode because we thought that this would show the greater difference throughout the week, whereas train commutes would probably be more consistent. We haven’t looked at other transportation modes because we wanted to focus on car commutes for this analytical question, so it’s important to consider that this conclusion might be different for walking or biking, for example.
+
 
 ### One Question our data could not adequately resolve
 
@@ -354,9 +397,6 @@ What we learned:
 - Coordinating views is mostly a design question about what each control should mean in each chart. Writing the table above before changing code would have saved us several rounds of trial and error.
 - Fading and filtering carry different meanings. Fading keeps a comparison available, and filtering removes it. We chose between them for each chart based on the question it answers. 
 
-### Substantive Technical Challenge #3
-
-insert one group member response
 
 ### Shuroq's Individual Contributions
 For Assignment-4, I primarily worked on the data preparation and the extra-credit K-Means portion on the final dashboard. My notable commits from the entire semester are listed in the table below:
