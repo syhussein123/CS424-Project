@@ -98,7 +98,7 @@ This relates to our first domain question: What is the biggest indicator that th
 
 ### Analytical process
 
-I investigated the scatter plot and selected Transport Mode to be Car and Train. I then highlighted different distance ranges (10-20, 21-30,31-40) and then I looked at the lower 2 graphs and recorded data (Average commute by day and mode graph and Selected trips: average and spread by mode). Example picture: 
+I investigated the scatter plot and selected Transport Mode to be Car and Train. I then highlighted different distance ranges (10-20, 21-30,31-40) and then I looked at the lower 2 graphs and recorded data (Average commute by day and mode graph and Selected trips: average and spread by mode).
 
 ### Finding 1
 
@@ -108,13 +108,14 @@ On average, the same commute distance will on average take longer by train than 
 
 | Range    | Average time Car         | Average time Train
 | -------- | -----------------------  | -----------
-| 10–20 mi | 45.9 (n=12)              | 64.8 (n=10)
-| 21–30 mi | 57.7 (n = 31)            | 64.3 (n=20)
+| 10–20 mi | 45.9 (n = 33)            | 64.8 (n=37)
+| 21–30 mi | 57.7 (n = 31)            | 64.3 (n = 20)
 | 31–40 mi | 68.6 (n = 12)            | 80.6 (n = 21)
 
 #### Notes for the process:
 
-* For the distance 10-20 miles, Graph 3 shows that Train has a greater average time in minutes for every single day of the week than car. I checked the total number of car and train data for each day to see if there is a day where one is much higher than the other, but everyday had almost the same number of car and train commutes so that had a minimal impact on the average commute in minutes. “Selected trips: average and spread by mode” shows the average across all days of the week, and that is shown in the table above. We can clearly see that for the distance range 10-20 miles, the train has the longer average commute time 45.9 mins vs 64.8 mins.*
+* For the distance 10-20 miles, Graph 3 shows that Train has a greater average time in minutes for every single day of the week than car. I checked the total number of car and train data for each day to see if there is a day where one is much higher than the other, but everyday had almost the same number of car and train commutes so that had a minimal impact on the average commute in minutes. “Selected trips: average and spread by mode” shows the average across all days of the week, and that is shown in the table above. We can clearly see that for the distance range 10-20 miles, the train has the longer average commute time 45.9 mins vs 64.8 mins.
+  
 <img width="461" height="383" alt="1" src="https://github.com/user-attachments/assets/60f81e65-7034-42fe-a50c-99fb1f8e8bfa" />
 
 * For distance ~21 - 30 miles, ‘Average commute by day and mode’ shows that Train on average takes longer than Car on any day of the week. I checked again for the number of cars and trains for each day and they were again very similar, the only day I noticed a bigger difference was Wednesday where we had 8 car commutes and 4 train commutes, however the trains still took longer. ‘Selected trips: average and spread by mode’ graph shows that Train on average takes 64.3 minutes while Car takes 57.7 minutes for this distance range.
@@ -129,10 +130,7 @@ On average, the same commute distance will on average take longer by train than 
 
 All checks for different distance ranges show us the same pattern, which made us conclude that the distance alone is not the strongest predictor of length of commute but the mode of transportation as well. Specifically, people that use trains on average have a greater commute time. Some limitations where uncertainty might arise is the fact that respondents most likely estimated their commute time and rounded it up or down, this wouldn’t change our results by too much but one way to address is would be to make it clear on the form that it’s important to have the exact time of commute and not the estimate.
 
-
-### Finding 2
-
-### Analytical question: 
+### Analytical question 2: 
 Does distance predict the mode someone might use to commute on campus?
 This relates to our second domain question: Does distance predict transportation mode choice? 
 
@@ -142,7 +140,7 @@ The process followed the same idea and number as in our previous finding. This t
 <img width="935" height="780" alt="finding2" src="https://github.com/user-attachments/assets/64adbf62-31e9-4bbb-bb24-5e9ed13a2f92" />
 
 
-### Finding:
+### Finding 2:
 Distance predicts the transportation mode choice. People living close to campus are more likely to choose walking, but as distance increases, so does the number of people who only use the car and train for transportation.
 
 ### Supporting Evidence
@@ -166,9 +164,7 @@ The 0-10 miles range shows the greatest variety of transportation modes being us
 ### Interpretation and limitations:
 The result suggests that distance has a great impact on the transportation mode someone might choose. We paid close attention to the middle-range distance because those are the ones where people don’t have a lot of choice in which mode to pick (people who live close to campus can walk, bike, or drive, while people living further away realistically only have cars and trains as options). One limitation for further distance ranges is that we don’t know whether people traveling the same distance but in different neighborhoods have different access to train stations or don’t have train lines to UIC at all, which might limit their ability to pick trains as an option. If we were to continue with this assignment, we would like to investigate the impact of lack of trains on our results and find in more detail which neighborhoods are impacted by this.
 
-### Finding 3
-
-### Analytical question: 
+### Analytical question 3: 
 Is there a specific day of the week when a car commute takes longer compared to the rest of the week?
 
 This connects to our last domain question: Is there a day when the commute takes longer compared to the rest of the week?
@@ -178,7 +174,7 @@ We selected the Transport mode to be the car in the scatter plot. We then looked
 
 <img width="464" height="386" alt="finding 3" src="https://github.com/user-attachments/assets/ce500a15-31c2-4837-8025-d0659e356e59" />
 
-### Finding: 
+### Finding 3: 
 Our analysis suggested that there is no specific day of the week where car commute consistently takes longer than for the other days. Checking different mile ranges showed us that the day with the longest average commute keeps changing.
 
 ### Supporting evidence
@@ -203,7 +199,6 @@ Our analysis suggested that there is no specific day of the week where car commu
 * Friday seems to have the smallest average commute time: 49.1 mins. The difference between the average time on Thursday and Friday is only 5.7 mins
 * Looking at the third column for a range of 11-20 miles, we can see that now Wednesday is the day with the highest average commute time(51.3 mins), which is different from what we expected.
 * Similarly, for the range 21-30, we can see that now Tuesday is the day with the highest average commute time(63.9 mins), which differs from the previous 2 calculations
-* The thing to note is that in all cases, Friday had the lowest average commute time. This might suggest that traffic is lighter on Fridays and it’s a useful finding.
 * We were confident that there isn’t one specific day of the week when average commute time is significantly longer than for the rest, since for all our calculations it didn't show one consistent day.
 
 ### Interpretation and limitations
