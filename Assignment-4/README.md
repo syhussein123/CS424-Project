@@ -434,6 +434,26 @@ I also wrote technical challenge #2 above on coordinating one set of filters acr
 
 ### Masa's Individual Contributions
 
+For Assignment 4, I primarily worked on the Task 2 findings, including the unresolved question, and part of Task 4. My notable commits from the entire semester are listed in the table below:
+
+| Assignment   | Commit(s) | Date  | What I did     |
+|--------------|-----------|------ |----------------|
+| Assignment 1 | `5a60111` | Oct 3 | Added the Task 3 write-up on the dataset and domain questions. |
+| Assignment 1 | `17d1aa6`, `27b4b68` | Oct 3 and 4 | Added my Task 5 sketches with their descriptions and finished the Task 5 section. |
+| Assignment 1 | `e5862fa`, `ccf0cd1` | Oct 4 | Added refined sketches 3 and 4. |
+| Assignment 1 | `b984396`, `a95daca`, `6fe5819` | Oct 4 | Updated the Assignment 1 write-up and README and made small fixes. |
+| Assignment 2 | `e64f6e7`, `3bca419`, `cb51c08`, `433045b`, `87be8f5` | Oct 18 to 19 | Wrote the Task 3 data exploration for questions Q1 through Q5. |
+| Assignment 2 | `a009fd3` | Oct 22 | Wrote the Task 7 current design section. |
+| Assignment 3 | `e032666` | Nov 12 | Added the descriptive statistics for Task 4. |
+| Assignment 3 | `7eef439`, `69b58ad` | Nov 12 and 13 | Added the Task 4 analysis notebook. |
+| Assignment 3 | `76a9a88`, `54c72c7`, `d0db597` | Nov 13 | Added the Task 4 result visualizations, the comparison of performance between conditions, and the interpretation of the results. |
+| Assignment 3 | `64b7ce2`, `5d1bb87` | Nov 13 | Wrote the Task 5 reflection and recommendations. |
+| Assignment 3 | `a6d011e`, `3559283`, `7cfa01a` | Nov 13 | Made small fixes and updates to the Assignment 3 write-up. |
+| Assignment 4 | `2c822a4`, `eed985c`, `002030b` | Dec 5, 9 and 11 | Wrote Findings 1, 2 and 3 for Task 2. |
+| Assignment 4 | `815297e` | Dec 5 | Wrote the Task 2 section on the question the data could not resolve. |
+| Assignment 4 | `afc32d7`, `34f5634` | Dec 5 and 11 | Updated the README and made small changes. |
+
+
 ### Overall Contributions
 Not all of our work shows up in the commit history. Much of our planning, drafting, and feedback happened in Google Docs, including outlines, task breakdowns, draft write-ups, and comments on each other's sections. Many of the decisions in this report were made there, such as the change to our domain questions after the form revision, the rewording of the Assignment 3 Task 2 question after the pilot, and the choice to replace the weather dropdown with click-to-explore. Commits record which files changed, but not the discussion that led to those changes, so the contribution table above understates the time we spent shaping the design.
 
